@@ -5,17 +5,17 @@ import keyboard
 from pyubx2 import UBXReader, UBXMessageError
 
 # -------- Configuration --------
-PORT = "COM4"  # Adjust for your system (e.g., /dev/ttyACM0 on Linux)
+PORT = "COM5"  # Adjust for your system (e.g., /dev/ttyACM0 on Linux)
 BAUDRATE = 9600
 CSV_FILE = "gnss_data.csv"
 READ_TIMEOUT = 5  # Seconds to wait for a valid GNSS message
 # --------------------------------
 
-def save_to_csv(lat, lon, h, hmsl, acch, accv):
+def save_to_csv(data, lat, lon, h, hmsl, acch, accv):
     """Appends a GNSS record to the CSV file."""
     with open(CSV_FILE, mode="a", newline="", encoding="utf-8") as file:
         writer = csv.writer(file)
-        writer.writerow([time.strftime("%Y-%m-%d %H:%M:%S"), lat, lon, h, hmsl, acch, accv])
+        writer.writerow([time.strftime("%Y-%m-%d %H:%M:%S"),data, lat, lon, h, hmsl, acch, accv])
 
 def get_single_gnss_reading():
     """
@@ -51,12 +51,14 @@ def main_loop():
         try:
             # Wait for the 'k' key to be pressed
             if keyboard.is_pressed("k"):
+                
+                data = input("Give name of the object: ")
                 lat, lon, h, hMSL, acc_h, acc_v = get_single_gnss_reading()
                 
                 if lat is not None:
-                    save_to_csv(lat, lon, h, hMSL, acc_h, acc_v)
+                    save_to_csv(data, lat, lon, h, hMSL, acc_h, acc_v)
                     print(
-                        f"✅ Saved: Lat={lat:.7f}, Lon={lon:.7f}, H={h:.2f}, hMSL={hMSL:.2f} Acc_H={acc_h:.2f} m, Acc_V={acc_v:.2f}"
+                        f"✅ Saved: Obj={data}, Lat={lat:.7f}, Lon={lon:.7f}, H={h:.2f}, hMSL={hMSL:.2f} Acc_H={acc_h:.2f} m, Acc_V={acc_v:.2f}"
                     )
                 else:
                     print("❌ Could not save. No valid data received from GNSS.")
@@ -76,6 +78,6 @@ if __name__ == "__main__":
     # Create and write header to the CSV file if it's new
     with open(CSV_FILE, "w", newline="", encoding="utf-8") as file:
         writer = csv.writer(file)
-        writer.writerow(["timestamp", "latitude", "longitude", "height","hMSL","accuracy_h","accuracy_v"])
+        writer.writerow(["timestamp", "object", "latitude", "longitude", "height","hMSL","accuracy_h","accuracy_v"])
     
     main_loop()
