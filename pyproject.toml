@@ -1,0 +1,15 @@
+[project]
+name = "gnss_collector"
+version = "0.1.0"
+description = "Default template for PDM package"
+authors = [
+    {name = "Bitnut01", email = "wmkuchar@gmail.com"},
+]
+dependencies = ["pyubx2>=1.2.59", "pyserial>=3.5", "keyboard>=0.13.5"]
+requires-python = "==3.12.*"
+readme = "README.md"
+license = {text = "MIT"}
+
+
+[tool.pdm]
+distribution = false
