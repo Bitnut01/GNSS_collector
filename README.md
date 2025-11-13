@@ -1,11 +1,3 @@
-Bitnut01: create a good README.md aobut this porject
-
-Workspace: Enable GPT-5 for all clients
-[object Object]
-
-Bitnut01: @workspace Enable: "Enable GPT-5 for all clients"
-
-Workspace: Collecting workspace information```markdown
 # GNSS Collector
 
 Simple keyboard-triggered GNSS (u-blox NAV-PVT) logger. Press `k` to capture the current fix and append it to a CSV file.
@@ -26,7 +18,7 @@ Simple keyboard-triggered GNSS (u-blox NAV-PVT) logger. Press `k` to capture the
 Python 3.8+
 Packages:
 ```
-pip install pyserial pyubx2 keyboard
+pdm sync
 ```
 
 ## Usage
